@@ -1,0 +1,8 @@
+<form method="POST">
+    Name: <input name="name">
+    <button type="submit">Search</button>
+</form>
+
+{% for s in results %}
+<p>{{ s }}</p>
+{% endfor %}

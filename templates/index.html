@@ -1,0 +1,49 @@
+<style>
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+th {
+    background-color: #333;
+    color: white;
+}
+td, th {
+    padding: 10px;
+    text-align: left;
+}
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+</style>
+
+
+
+
+<h1>Scientists</h1>
+<a href="/add">Add Scientist</a>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>DOB</th>
+    <th>DOD</th>
+    <th>Description</th>
+    <th>Awards</th>
+    <th>Book</th>
+    <th>Action</th>
+</tr>
+
+{% for s in scientists %}
+<tr>
+    <td>{{ s[0] }}</td>
+    <td>{{ s[1] }}</td>
+    <td>{{ s[2] }}</td>
+    <td>{{ s[3] }}</td>
+    <td style="max-width:300px;">{{ s[4] }}</td>
+    <td>{{ s[5] }}</td>
+    <td>{{ s[6] }}</td>
+    <td><a href="/delete/{{ s[0] }}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
